@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title></title>
+      <style type="text/css">body {
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+line-height: 1.6;
+color: #24292e;
+max-width: 1200px;
+margin: 40px auto;
+padding: 0 20px;
+display: flex;
+align-items: flex-start;
+gap: 50px;
+}
+
+#TOC {
+flex: 0 0 260px;
+position: sticky;
+top: 40px;
+height: fit-content;
+max-height: 85vh;
+overflow-y: auto;
+background: #f6f8fa; 
+padding: 20px;
+border-radius: 6px;
+border: 1px solid #e1e4e8;
+font-size: 0.9em;
+}
+#TOC ul {
+list-style: none;
+padding-left: 15px;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a {
+text-decoration: none;
+color: #0366d6;
+}
+#TOC a:hover {
+text-decoration: underline;
+}
+
+main {
+flex: 1;
+min-width: 0;
+}
+h1, h2, h3 {
+border-bottom: 1px solid #eaecef;
+padding-bottom: 0.3em;
+margin-top: 1.5em;
+}
+code {
+background-color: rgba(27,31,35,0.05);
+padding: 0.2em 0.4em;
+border-radius: 3px;
+font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+pre {
+padding: 16px;
+border-radius: 6px;
+overflow: auto;
+border: 1px solid #e1e4e8; 
+}
+blockquote {
+border-left: 4px solid #dfe2e5;
+color: #6a737d;
+padding-
+</style>
+  </head>
+<body>
+    <nav id="TOC">
+    <ul>
+    <li><a href="#démo-1---module-1">Démo 1 - Module 1</a>
+    <ul>
+    <li><a href="#ex-1-ide-java-1012-min">Ex 1: IDE Java (10–12 min)</a>
+    <ul>
+    <li><a href="#but">But</a></li>
+    <li><a href="#auxiliaire-démonstre">Auxiliaire démonstre</a></li>
+    </ul></li>
+    <li><a href="#ex-2-fonctions-signature-et-décomposition-810-min">Ex
+    2: Fonctions: signature et décomposition (8–10 min)</a>
+    <ul>
+    <li><a href="#but-1">But</a></li>
+    <li><a href="#énoncé">Énoncé</a></li>
+    <li><a href="#squelette">Squelette</a></li>
+    <li><a href="#indices">Indices</a></li>
+    </ul></li>
+    <li><a href="#ex-3-scanner-piège-classique-nextint-puis-nextline-810-min">Ex
+    3: <code>Scanner</code> piège classique: <code>nextInt()</code> puis
+    <code>nextLine()</code> (8–10 min)</a>
+    <ul>
+    <li><a href="#but-2">But</a></li>
+    <li><a href="#énoncé-1">Énoncé</a></li>
+    <li><a href="#indices-1">Indices</a></li>
+    </ul></li>
+    <li><a href="#ex-4-string-outils-compareto-equalsignorecase-indexof-1012-min">Ex
+    4: String “outils”: <code>compareTo</code>,
+    <code>equalsIgnoreCase</code>, <code>indexOf</code> (10–12 min)</a>
+    <ul>
+    <li><a href="#but-3">But</a></li>
+    <li><a href="#énoncé-2">Énoncé</a></li>
+    <li><a href="#squelette-1">Squelette</a></li>
+    <li><a href="#indices-2">Indices</a></li>
+    </ul></li>
+    <li><a href="#ex-5-mini-programme-args-parsing-2d-array-1520-min">Ex
+    5: “Mini-programme” args, parsing, 2D array (15–20 min)</a>
+    <ul>
+    <li><a href="#but-4">But</a></li>
+    <li><a href="#énoncé-3">Énoncé</a></li>
+    <li><a href="#squelette-avec-todo">Squelette (avec TODO)</a></li>
+    <li><a href="#indices-3">Indices</a></li>
+    <li><a href="#extensions-si-certains-finissent-tôt">Extensions (si
+    certains finissent tôt)</a></li>
+    </ul></li>
+    </ul></li>
+    </ul>
+  </nav>
+  
+  <main>
+    <h1 id="démo-1---module-1">Démo 1 - Module 1</h1>
+    <p>Objectif: faire pratiquer le Module 1 Intro Java (vs Python) : 5
+    exercices (difficulté croissante)</p>
+    <p>Accents: - fonctions/signatures - tableaux 2D - comparaisons
+    lexicographiques - <code>indexOf</code> - conversions
+    String/primitifs, -
+    args<code>(ligne de commande) - Scanner avancé (</code>nextLine`) -
+    petits cas d’erreurs runtime.</p>
+    <hr />
+    <h2 id="ex-1-ide-java-1012-min">Ex 1: IDE Java (10–12 min)</h2>
+    <h3 id="but">But</h3>
+    <p>Mettre tout le monde capable de: créer un projet, créer une
+    classe, exécuter, lire erreurs, configurer arguments.</p>
+    <h3 id="auxiliaire-démonstre">Auxiliaire démonstre</h3>
+    <ol type="1">
+    <li><strong>Créer un projet</strong></li>
+    </ol>
+    <ul>
+    <li>New Project Java”, choisir version du JDK</li>
+    <li>Nom: <code>demo-module1</code>, dossier local.</li>
+    </ul>
+    <ol start="2" type="1">
+    <li><strong>Structure minimale</strong></li>
+    </ol>
+    <ul>
+    <li>Créer un package <code>demo</code>.</li>
+    <li>Créer une classe <code>Hello.java</code>.</li>
+    <li>Coller et exécuter exemple hello world (réparer déclaration de
+    package si necessaire):</li>
+    </ul>
+    <div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">class</span> Hello <span class="op">{</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">public</span> <span class="dt">static</span> <span class="dt">void</span> <span class="fu">main</span><span class="op">(</span><span class="bu">String</span><span class="op">[]</span> args<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span><span class="st">&quot;Hello, Java!&quot;</span><span class="op">);</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+    <ol start="3" type="1">
+    <li><strong>Où regarder quand ça casse</strong></li>
+    </ol>
+    <ul>
+    <li>Montrer: messages de compilation (ligne, colonne).</li>
+    <li>Ex: enlever un <code>;</code> et relancer, puis lire le
+    message.</li>
+    </ul>
+    <ol start="4" type="1">
+    <li><strong>Configuration “Run”</strong></li>
+    </ol>
+    <ul>
+    <li>Ouvrir la config d’exécution (Run/Debug configurations).</li>
+    <li>Ajouter des arguments de ligne de commande:
+    <code>Alice 3 10</code></li>
+    <li>Vérifier que <code>args</code> reçoit bien ces valeurs:</li>
+    </ul>
+    <div class="sourceCode" id="cb2"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">import</span> <span class="im">java</span><span class="op">.</span><span class="im">util</span><span class="op">.</span><span class="im">Arrays</span><span class="op">;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">class</span> ArgsEcho <span class="op">{</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">public</span> <span class="dt">static</span> <span class="dt">void</span> <span class="fu">main</span><span class="op">(</span><span class="bu">String</span><span class="op">[]</span> args<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span><span class="bu">Arrays</span><span class="op">.</span><span class="fu">toString</span><span class="op">(</span>args<span class="op">));</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+    <ol start="5" type="1">
+    <li><strong>Debug (mini)</strong></li>
+    </ol>
+    <ul>
+    <li>Mettre un breakpoint sur <code>println</code>.</li>
+    <li>Step over / resume (30 secondes, juste pour démystifier).</li>
+    </ul>
+    <p>Sortie attendue avec args: <code>[Alice, 3, 10]</code></p>
+    <hr />
+    <h2 id="ex-2-fonctions-signature-et-décomposition-810-min">Ex 2:
+    Fonctions: signature et décomposition (8–10 min)</h2>
+    <h3 id="but-1">But</h3>
+    <p>Pratiquer: écrire des fonctions (pour l’instant, tout est
+    <code>static</code>), types de retour, signature = nom + types des
+    paramètres.</p>
+    <h3 id="énoncé">Énoncé</h3>
+    <p>Écrire un programme <code>MathTools</code> qui:</p>
+    <ul>
+    <li>implémente les méthodes <code>carre(int x)</code>,
+    <code>max3(int a, int b, int c)</code>,
+    <code>estPair(int n)</code></li>
+    <li>lit 3 entiers via <code>Scanner</code></li>
+    <li>affiche: carré du premier, max des 3, et si le troisième est
+    pair.</li>
+    </ul>
+    <h3 id="squelette">Squelette</h3>
+    <div class="sourceCode" id="cb3"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">import</span> <span class="im">java</span><span class="op">.</span><span class="im">util</span><span class="op">.</span><span class="im">Scanner</span><span class="op">;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">class</span> MathTools <span class="op">{</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="kw">public</span> <span class="dt">static</span> <span class="dt">int</span> <span class="fu">carre</span><span class="op">(</span><span class="dt">int</span> x<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="co">// </span><span class="al">TODO</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  <span class="kw">public</span> <span class="dt">static</span> <span class="dt">int</span> <span class="fu">max3</span><span class="op">(</span><span class="dt">int</span> a<span class="op">,</span> <span class="dt">int</span> b<span class="op">,</span> <span class="dt">int</span> c<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="co">// </span><span class="al">TODO</span><span class="co"> (utiliser Math.max)</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>  <span class="kw">public</span> <span class="dt">static</span> <span class="dt">boolean</span> <span class="fu">estPair</span><span class="op">(</span><span class="dt">int</span> n<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    <span class="co">// </span><span class="al">TODO</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="kw">false</span><span class="op">;</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>  <span class="kw">public</span> <span class="dt">static</span> <span class="dt">void</span> <span class="fu">main</span><span class="op">(</span><span class="bu">String</span><span class="op">[]</span> args<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>    <span class="bu">Scanner</span> sc <span class="op">=</span> <span class="kw">new</span> <span class="bu">Scanner</span><span class="op">(</span><span class="bu">System</span><span class="op">.</span><span class="fu">in</span><span class="op">);</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> a <span class="op">=</span> sc<span class="op">.</span><span class="fu">nextInt</span><span class="op">();</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> b <span class="op">=</span> sc<span class="op">.</span><span class="fu">nextInt</span><span class="op">();</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> c <span class="op">=</span> sc<span class="op">.</span><span class="fu">nextInt</span><span class="op">();</span></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>    <span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span><span class="st">&quot;carre(a) = &quot;</span> <span class="op">+</span> <span class="fu">carre</span><span class="op">(</span>a<span class="op">));</span></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>    <span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span><span class="st">&quot;max3 = &quot;</span> <span class="op">+</span> <span class="fu">max3</span><span class="op">(</span>a<span class="op">,</span> b<span class="op">,</span> c<span class="op">));</span></span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>    <span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span><span class="st">&quot;c est pair? &quot;</span> <span class="op">+</span> <span class="fu">estPair</span><span class="op">(</span>c<span class="op">));</span></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+    <h3 id="indices">Indices</h3>
+    <ul>
+    <li>Rappeler: chaque fonction a un <strong>type de retour</strong>
+    (ou <code>void</code>).</li>
+    <li>Rappeler: la signature de <code>max3(int,int,int)</code> est
+    différente de, par exemple
+    <code>max3(double,double,double)</code>.</li>
+    </ul>
+    <hr />
+    <h2 id="ex-3-scanner-piège-classique-nextint-puis-nextline-810-min">Ex
+    3: <code>Scanner</code> piège classique: <code>nextInt()</code> puis
+    <code>nextLine()</code> (8–10 min)</h2>
+    <h3 id="but-2">But</h3>
+    <p>Faire vivre un bug réel: le <code>\n</code> restant dans le
+    buffer. C’est une piège que vous allez rencontrer tôt ou tard :)</p>
+    <h3 id="énoncé-1">Énoncé</h3>
+    <p>Lire:</p>
+    <ol type="1">
+    <li>un entier <code>age</code> avec <code>nextInt()</code></li>
+    <li>une ligne de texte <code>nomComplet</code> avec
+    <code>nextLine()</code>.</li>
+    </ol>
+    <p>Afficher: -
+    <code>Bonjour &lt;nomComplet&gt;, âge &lt;age&gt;</code>. - ### Démo
+    du bug</p>
+    <div class="sourceCode" id="cb4"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">import</span> <span class="im">java</span><span class="op">.</span><span class="im">util</span><span class="op">.</span><span class="im">Scanner</span><span class="op">;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">class</span> ScannerTrap <span class="op">{</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">public</span> <span class="dt">static</span> <span class="dt">void</span> <span class="fu">main</span><span class="op">(</span><span class="bu">String</span><span class="op">[]</span> args<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">Scanner</span> sc <span class="op">=</span> <span class="kw">new</span> <span class="bu">Scanner</span><span class="op">(</span><span class="bu">System</span><span class="op">.</span><span class="fu">in</span><span class="op">);</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">print</span><span class="op">(</span><span class="st">&quot;Age? &quot;</span><span class="op">);</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> age <span class="op">=</span> sc<span class="op">.</span><span class="fu">nextInt</span><span class="op">();</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    <span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">print</span><span class="op">(</span><span class="st">&quot;Nom complet? &quot;</span><span class="op">);</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">String</span> nom <span class="op">=</span> sc<span class="op">.</span><span class="fu">nextLine</span><span class="op">();</span> <span class="co">// </span><span class="al">BUG</span><span class="co">: lit la fin de ligne</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    <span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span><span class="st">&quot;Bonjour &quot;</span> <span class="op">+</span> nom <span class="op">+</span> <span class="st">&quot;, âge &quot;</span> <span class="op">+</span> age<span class="op">);</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+    <h3 id="indices-1">Indices</h3>
+    <ul>
+    <li>Expliqué en 1 phrase: <code>nextInt()</code> laisse le
+    <code>\n</code>, donc <code>nextLine()</code> lit une ligne
+    vide.</li>
+    </ul>
+    <hr />
+    <h2 id="ex-4-string-outils-compareto-equalsignorecase-indexof-1012-min">Ex
+    4: String “outils”: <code>compareTo</code>,
+    <code>equalsIgnoreCase</code>, <code>indexOf</code> (10–12 min)</h2>
+    <h3 id="but-3">But</h3>
+    <p>Pratiquer des opérations de recherche/ordre sur String.</p>
+    <h3 id="énoncé-2">Énoncé</h3>
+    <p>Écrire le programme<code>StringLab</code> qui:</p>
+    <ul>
+    <li><p>lit deux mots <code>s1</code> et <code>s2</code> (via
+    <code>Scanner.nextLine()</code>)</p></li>
+    <li><p>affiche:</p>
+    <ol type="1">
+    <li>s’ils sont égaux <strong>sans tenir compte de la
+    casse</strong></li>
+    <li>lequel vient avant l’autre selon
+    <code>compareToIgnoreCase</code></li>
+    <li>si <code>s1</code> contient <code>s2</code> (position avec
+    <code>indexOf</code>, ou <code>-1</code>)</li>
+    </ol></li>
+    </ul>
+    <h3 id="squelette-1">Squelette</h3>
+    <div class="sourceCode" id="cb5"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">class</span> StringLab <span class="op">{</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="dt">static</span> <span class="dt">void</span> <span class="fu">main</span><span class="op">(</span><span class="bu">String</span><span class="op">[]</span> args<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>        <span class="bu">Scanner</span> sc <span class="op">=</span> <span class="kw">new</span> <span class="bu">Scanner</span><span class="op">(</span><span class="bu">System</span><span class="op">.</span><span class="fu">in</span><span class="op">);</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>        <span class="bu">String</span> s1 <span class="op">=</span> sc<span class="op">.</span><span class="fu">nextLine</span><span class="op">();</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>        <span class="bu">String</span> s2 <span class="op">=</span> sc<span class="op">.</span><span class="fu">nextLine</span><span class="op">();</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>        <span class="fu">exemple1</span><span class="op">(</span>s1<span class="op">,</span> s2<span class="op">);</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>        <span class="fu">exemple2</span><span class="op">(</span>s1<span class="op">,</span> s2<span class="op">);</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>        <span class="fu">exemple3</span><span class="op">(</span>s1<span class="op">,</span> s2<span class="op">);</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">static</span> <span class="dt">void</span> <span class="fu">exemple1</span><span class="op">(</span><span class="bu">String</span> s1<span class="op">,</span> <span class="bu">String</span> s2<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>        <span class="dt">boolean</span> b <span class="op">=</span> <span class="kw">false</span><span class="op">;</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>        <span class="co">// </span><span class="al">TODO</span><span class="co">: changer la valeur de b en utilisant String.equalsIgnoreCase()</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>        <span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span><span class="st">&quot;egal ignore casse? &quot;</span> <span class="op">+</span> b<span class="op">);</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">static</span> <span class="dt">void</span> <span class="fu">exemple2</span><span class="op">(</span><span class="bu">String</span> s1<span class="op">,</span> <span class="bu">String</span> s2<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>        <span class="dt">int</span> cmp <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>        <span class="co">// </span><span class="al">TODO</span><span class="co">: changer la valeur de cmp en utilisant String.compareToIgnoreCase()</span></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>        <span class="co">/* </span><span class="al">TODO</span><span class="co">: pour chaqune des cas suivants, choisir entre:</span></span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a><span class="co">         * System.out.println(&quot;meme ordre (egal)&quot;); </span></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a><span class="co">         * System.out.println(&quot;s1 avant s2&quot;);</span></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a><span class="co">         * System.out.println(&quot;s1 apres s2&quot;);</span></span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a><span class="co">         */</span></span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>cmp <span class="op">==</span> <span class="dv">0</span><span class="op">)</span></span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>            <span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">();</span></span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>cmp <span class="op">&lt;</span> <span class="dv">0</span><span class="op">)</span></span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>            <span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">();</span></span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span></span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>            <span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">();</span></span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">static</span> <span class="dt">void</span> <span class="fu">exemple3</span><span class="op">(</span><span class="bu">String</span> s1<span class="op">,</span> <span class="bu">String</span> s2<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>        <span class="dt">int</span> pos <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>        <span class="co">//</span><span class="al">TODO</span><span class="co"> changer la valeur de pos en utilisant String.indexOf()</span></span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a>        <span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span><span class="st">&quot;position de s2 dans s1 = &quot;</span> <span class="op">+</span> pos<span class="op">);</span></span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+    <h3 id="indices-2">Indices</h3>
+    <ul>
+    <li>Si <code>pos == -1</code>, sous-chaîne absente.</li>
+    <li><code>compareTo</code> retourne un int: seul le signe
+    compte.</li>
+    </ul>
+    <hr />
+    <h2 id="ex-5-mini-programme-args-parsing-2d-array-1520-min">Ex 5:
+    “Mini-programme” args, parsing, 2D array (15–20 min)</h2>
+    <h3 id="but-4">But</h3>
+    <p>Assembler plusieurs concepts: <code>args</code>, conversion
+    <code>parseInt</code>, tableaux 2D, boucles, calcul. C’est le
+    premier vrai “petit outil” Java.</p>
+    <h3 id="énoncé-3">Énoncé</h3>
+    <p>Écrire <code>GridStats</code> qui prend sur la ligne de
+    commande:</p>
+    <ul>
+    <li><code>rows cols</code> puis <code>rows*cols</code> nombres
+    entiers. Le programme:</li>
+    </ul>
+    <ol type="1">
+    <li>construit une grille <code>int[][]</code></li>
+    <li>affiche la grille proprement</li>
+    <li>affiche la somme de chaque ligne et la somme totale.</li>
+    </ol>
+    <p>Exemple d’exécution:</p>
+    <pre><code>java GridStats 2 3 1 2 3 4 5 6</code></pre>
+    <p>Grille:</p>
+    <pre><code>1 2 3
+4 5 6</code></pre>
+    <p>Sommes lignes: <code>6</code> puis <code>15</code>, total
+    <code>21</code>.</p>
+    <h3 id="squelette-avec-todo">Squelette (avec TODO)</h3>
+    <div class="sourceCode" id="cb8"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">class</span> GridStats <span class="op">{</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="dt">static</span> <span class="dt">void</span> <span class="fu">main</span><span class="op">(</span><span class="bu">String</span><span class="op">[]</span> args<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>        <span class="co">// </span><span class="al">TODO</span><span class="co"> 1: lire le nombre de lignes depuis args</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>        <span class="dt">int</span> rows <span class="op">=</span> <span class="co">/* ??? */</span><span class="op">;</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>        <span class="co">// </span><span class="al">TODO</span><span class="co"> 2: lire le nombre de colonnes depuis args</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>        <span class="dt">int</span> cols <span class="op">=</span> <span class="co">/* ??? */</span><span class="op">;</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>        <span class="co">// </span><span class="al">TODO</span><span class="co"> 3: créer une grille 2D de taille rows x cols</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>        <span class="dt">int</span><span class="op">[][]</span> g <span class="op">=</span> <span class="co">/* ??? */</span><span class="op">;</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>        <span class="co">// </span><span class="al">TODO</span><span class="co"> 4: remplir la grille avec les valeurs dans args</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>        <span class="co">// Indice dans args où commencent les valeurs</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>        <span class="dt">int</span> k <span class="op">=</span> <span class="co">/* ??? */</span><span class="op">;</span></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> rows<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> j <span class="op">&lt;</span> cols<span class="op">;</span> j<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>                <span class="co">// </span><span class="al">TODO</span><span class="co"> 4a: lire un entier depuis args et le placer dans g[i][j]</span></span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>            <span class="op">}</span></span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>        <span class="co">// </span><span class="al">TODO</span><span class="co"> 5: calculer et afficher les sommes</span></span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a>        <span class="dt">int</span> total <span class="op">=</span> <span class="co">/* ??? */</span><span class="op">;</span></span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> rows<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a>            <span class="dt">int</span> sommeLigne <span class="op">=</span> <span class="co">/* ??? */</span><span class="op">;</span></span>
+<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> j <span class="op">&lt;</span> cols<span class="op">;</span> j<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a>                <span class="co">// </span><span class="al">TODO</span><span class="co"> 5a: afficher g[i][j]</span></span>
+<span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1"></a>                </span>
+<span id="cb8-32"><a href="#cb8-32" aria-hidden="true" tabindex="-1"></a>                <span class="co">// </span><span class="al">TODO</span><span class="co"> 5b: afficher un espace si ce n&#39;est pas la fin de la ligne</span></span>
+<span id="cb8-33"><a href="#cb8-33" aria-hidden="true" tabindex="-1"></a>                </span>
+<span id="cb8-34"><a href="#cb8-34" aria-hidden="true" tabindex="-1"></a>                <span class="co">// </span><span class="al">TODO</span><span class="co"> 5c: ajouter g[i][j] à sommeLigne</span></span>
+<span id="cb8-35"><a href="#cb8-35" aria-hidden="true" tabindex="-1"></a>            <span class="op">}</span></span>
+<span id="cb8-36"><a href="#cb8-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-37"><a href="#cb8-37" aria-hidden="true" tabindex="-1"></a>            <span class="co">// </span><span class="al">TODO</span><span class="co"> 5d: passer à la ligne suivante</span></span>
+<span id="cb8-38"><a href="#cb8-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-39"><a href="#cb8-39" aria-hidden="true" tabindex="-1"></a>            <span class="co">// </span><span class="al">TODO</span><span class="co"> 5e: afficher la somme de la ligne</span></span>
+<span id="cb8-40"><a href="#cb8-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-41"><a href="#cb8-41" aria-hidden="true" tabindex="-1"></a>            <span class="co">// </span><span class="al">TODO</span><span class="co"> 5f: ajouter sommeLigne à total</span></span>
+<span id="cb8-42"><a href="#cb8-42" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb8-43"><a href="#cb8-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-44"><a href="#cb8-44" aria-hidden="true" tabindex="-1"></a>        <span class="co">// </span><span class="al">TODO</span><span class="co"> 6: afficher la somme totale</span></span>
+<span id="cb8-45"><a href="#cb8-45" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb8-46"><a href="#cb8-46" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+    <h3 id="indices-3">Indices</h3>
+    <ul>
+    <li><code>args</code> contient des <code>String</code>, donc
+    utiliser <code>Integer.parseInt</code>.</li>
+    <li><code>args[0]</code> et <code>args[1]</code> définissent le
+    nombre de lignes (<code>rows</code>) et le nombre de colonnes
+    (<code>cols</code>).</li>
+    <li>Les valeurs de la grille sont données après ces deux
+    command-line arguments.</li>
+    <li>Un tableau 2D se parcourt avec <strong>deux boucles
+    imbriquées</strong>.</li>
+    <li>Les sommes peuvent être calculées <strong>en même temps</strong>
+    que l’affichage.</li>
+    </ul>
+    <h3 id="extensions-si-certains-finissent-tôt">Extensions (si
+    certains finissent tôt)</h3>
+    <ul>
+    <li>Valider le nombre d’arguments</li>
+    <li>Ajouter le max global / max par ligne.</li>
+    </ul>
+  </main>
+</body>
+</html>

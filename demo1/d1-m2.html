@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title></title>
+      <style type="text/css">body {
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+line-height: 1.6;
+color: #24292e;
+max-width: 1200px;
+margin: 40px auto;
+padding: 0 20px;
+display: flex;
+align-items: flex-start;
+gap: 50px;
+}
+
+#TOC {
+flex: 0 0 260px;
+position: sticky;
+top: 40px;
+height: fit-content;
+max-height: 85vh;
+overflow-y: auto;
+background: #f6f8fa; 
+padding: 20px;
+border-radius: 6px;
+border: 1px solid #e1e4e8;
+font-size: 0.9em;
+}
+#TOC ul {
+list-style: none;
+padding-left: 15px;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a {
+text-decoration: none;
+color: #0366d6;
+}
+#TOC a:hover {
+text-decoration: underline;
+}
+
+main {
+flex: 1;
+min-width: 0;
+}
+h1, h2, h3 {
+border-bottom: 1px solid #eaecef;
+padding-bottom: 0.3em;
+margin-top: 1.5em;
+}
+code {
+background-color: rgba(27,31,35,0.05);
+padding: 0.2em 0.4em;
+border-radius: 3px;
+font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+pre {
+padding: 16px;
+border-radius: 6px;
+overflow: auto;
+border: 1px solid #e1e4e8; 
+}
+blockquote {
+border-left: 4px solid #dfe2e5;
+color: #6a737d;
+padding-
+</style>
+  </head>
+<body>
+    <nav id="TOC">
+    <ul>
+    <li><a href="#démo-1-module-2a">Démo 1, Module 2a</a>
+    <ul>
+    <li><a href="#ex-1-classe-money-état-constructeur-tostring">Ex 1:
+    Classe <code>Money</code> : état, constructeur,
+    <code>toString</code></a>
+    <ul>
+    <li><a href="#énoncé">Énoncé</a></li>
+    <li><a href="#indices-et-leçons-appris">Indices et leçons
+    appris</a></li>
+    </ul></li>
+    <li><a href="#exe-2-classe-currencyconverter-encapsuler-les-taux-et-devise-de-base">Exe
+    2: Classe <code>CurrencyConverter</code> : encapsuler les taux et
+    devise de base</a>
+    <ul>
+    <li><a href="#énoncé-1">Énoncé</a></li>
+    <li><a href="#indices-et-leçons-appris-1">Indices et leçons
+    appris</a></li>
+    </ul></li>
+    <li><a href="#ex-3-conversion-oo-converttocadmoney-m-et-piège-this">Ex 3:
+    Conversion OO : <code>convertToCad(Money m)</code> et piège
+    <code>this</code></a>
+    <ul>
+    <li><a href="#énoncé-2">Énoncé</a></li>
+    <li><a href="#indices-et-leçons-appris-2">Indices et leçons
+    appris</a></li>
+    </ul></li>
+    <li><a href="#ex-4-tableaux-dobjets-moyenne-de-paiements-money">Ex
+    4: Tableaux d’objets : moyenne de paiements <code>Money[]</code></a>
+    <ul>
+    <li><a href="#énoncé-3">Énoncé</a></li>
+    <li><a href="#indices-et-leçons-appris-3">Indices et leçons
+    appris</a></li>
+    </ul></li>
+    <li><a href="#ex-5-static-ce-qui-appartient-à-la-classe-money">Ex 5:
+    <code>static</code> : ce qui appartient à la classe
+    <code>Money</code></a>
+    <ul>
+    <li><a href="#énoncé-4">Énoncé</a></li>
+    <li><a href="#indices-et-leçons-appris-4">Indices et leçons
+    appris</a></li>
+    <li><a href="#mini-méthode-main-pour-démontrer-le-résultat">Mini-méthode
+    main pour démontrer le résultat</a></li>
+    </ul></li>
+    </ul></li>
+    </ul>
+  </nav>
+  
+  <main>
+    <h1 id="démo-1-module-2a">Démo 1, Module 2a</h1>
+    <p><strong>Objectif</strong> : classes vs instances, constructeurs,
+    appels de méthodes, <code>this</code> (désambiguïsation), et un
+    dernier crochet sur <code>static</code> (méthodes/attributs de
+    classe).</p>
+    <p><strong>Fil rouge</strong> : on transforme
+    <code>CurrencyTools</code> (utilitaires statiques du bloc 1) en un
+    mini-design OO : - La classe <code>Money</code> encapsule (montant +
+    devise) - La classe <code>CurrencyConverter</code> encapsule (taux +
+    devise de base) - On termine par : “certaines choses appartiennent à
+    la classe”: utilisation de <code>static</code> dans
+    <code>Money</code></p>
+    <hr />
+    <h2 id="ex-1-classe-money-état-constructeur-tostring">Ex 1: Classe
+    <code>Money</code> : état, constructeur, <code>toString</code></h2>
+    <h3 id="énoncé">Énoncé</h3>
+    <p>Créer un fichier <code>Money.java</code> :</p>
+    <p><strong>Spécifications</strong> - Attributs publics (pour rester
+    simple) : - <code>public double amount;</code> -
+    <code>public String currency;</code> - Constructeur : -
+    <code>public Money(double amount, String currency) { ... }</code> -
+    Méthode : - <code>public String toString()</code> qui affiche
+    quelque chose de clair, ex: <code>&quot;10.0 USD&quot;</code></p>
+    <p><strong>Exemple de test dans <code>main</code> (dans une autre
+    classe, par exemple <code>CurrencyMain</code>)</strong></p>
+    <div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>Money m <span class="op">=</span> <span class="kw">new</span> <span class="fu">Money</span><span class="op">(</span><span class="dv">10</span><span class="op">,</span> <span class="st">&quot;usd&quot;</span><span class="op">);</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span>m<span class="op">);</span></span></code></pre></div>
+    <h3 id="indices-et-leçons-appris">Indices et leçons appris</h3>
+    <ul>
+    <li>Une classe est un type. <code>Money</code> devient un nouveau
+    type.</li>
+    <li><code>this</code> pointe l’instance qu’on initialise.</li>
+    <li>Le constructeur impose une création “complète” : pas de
+    <code>new Money()</code> incomplet.</li>
+    </ul>
+    <hr />
+    <h2 id="exe-2-classe-currencyconverter-encapsuler-les-taux-et-devise-de-base">Exe
+    2: Classe <code>CurrencyConverter</code> : encapsuler les taux et
+    devise de base</h2>
+    <h3 id="énoncé-1">Énoncé</h3>
+    <p>Créer <code>CurrencyConverter.java</code>.</p>
+    <p><strong>Spécifications</strong></p>
+    <ul>
+    <li><p>Attributs :</p>
+    <ul>
+    <li><code>public String baseCurrency;</code> (nous allons supposer
+    que c’est toujours egal à <code>&quot;CAD&quot;</code>)</li>
+    <li><code>public double usdToCad;</code></li>
+    <li><code>public double eurToCad;</code></li>
+    </ul></li>
+    <li><p>Constructeur qui initialise ces champs (inclure une paramètre
+    pour base, même si c’est toujours <code>&quot;CAD&quot;</code>).</p></li>
+    <li><p>Méthode d’instance :</p>
+    <ul>
+    <li><code>public double rateToBase(String currency)</code> :
+    retourne le taux vers la devise de base (ici CAD).</li>
+    <li>pour devise inconnue, retourne<code>Double.NaN</code></li>
+    </ul></li>
+    </ul>
+    <p><strong>Test</strong></p>
+    <div class="sourceCode" id="cb2"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>CurrencyConverter cc <span class="op">=</span> <span class="kw">new</span> <span class="fu">CurrencyConverter</span><span class="op">(</span><span class="st">&quot;CAD&quot;</span><span class="op">,</span> <span class="fl">1.35</span><span class="op">,</span> <span class="fl">1.47</span><span class="op">);</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span>cc<span class="op">.</span><span class="fu">rateToBase</span><span class="op">(</span><span class="st">&quot;USD&quot;</span><span class="op">));</span></span></code></pre></div>
+    <h3 id="indices-et-leçons-appris-1">Indices et leçons appris</h3>
+    <ul>
+    <li>Une instance de convertisseur = un “contexte” de taux.</li>
+    <li><code>this.usdToCad</code>: chaque convertisseur peut avoir ses
+    propres taux.</li>
+    </ul>
+    <hr />
+    <h2 id="ex-3-conversion-oo-converttocadmoney-m-et-piège-this">Ex 3:
+    Conversion OO : <code>convertToCad(Money m)</code> et piège
+    <code>this</code></h2>
+    <h3 id="énoncé-2">Énoncé</h3>
+    <p>Ajouter à <code>CurrencyConverter</code> une méthode :</p>
+    <div class="sourceCode" id="cb3"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> Money <span class="fu">toCad</span><span class="op">(</span>Money m<span class="op">)</span></span></code></pre></div>
+    <p>Règles :</p>
+    <ul>
+    <li>normaliser la devise avant de choisir le taux avec une méthode
+    sécondaire normalizeCurrency (voir ci-dessous)</li>
+    <li>si inconnu, retourner
+    <code>new Money(Double.NaN, this.baseCurrency)</code></li>
+    <li>sinon, retourner un <strong>nouvel objet</strong> Money en
+    CAD</li>
+    </ul>
+    <p><strong>Important :</strong> introduire volontairement un risque
+    d’ambiguïté :</p>
+    <ul>
+    <li>créer une méthode
+    <code>normalizeCurrency(String currency)</code></li>
+    <li>et utiliser <code>this</code> si nécessaire dans le code</li>
+    </ul>
+    <p><strong>Test</strong></p>
+    <div class="sourceCode" id="cb4"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>CurrencyConverter cc <span class="op">=</span> <span class="kw">new</span> <span class="fu">CurrencyConverter</span><span class="op">(</span><span class="st">&quot;CAD&quot;</span><span class="op">,</span> <span class="fl">1.35</span><span class="op">,</span> <span class="fl">1.47</span><span class="op">);</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>Money a <span class="op">=</span> <span class="kw">new</span> <span class="fu">Money</span><span class="op">(</span><span class="dv">10</span><span class="op">,</span> <span class="st">&quot; usd &quot;</span><span class="op">);</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>Money cad <span class="op">=</span> cc<span class="op">.</span><span class="fu">toCad</span><span class="op">(</span>a<span class="op">);</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span>cad<span class="op">);</span></span></code></pre></div>
+    <h3 id="indices-et-leçons-appris-2">Indices et leçons appris</h3>
+    <ul>
+    <li>On encapsule la logique : <code>cc.toCad(m)</code> au lieu de
+    <code>toCad(amount, currency)</code>.</li>
+    <li>“Créer un nouvel objet” évite des effets de bord.</li>
+    <li><code>this</code> = l’instance <em>réceptrice</em> de l’appel
+    (<code>cc</code>).</li>
+    </ul>
+    <hr />
+    <h2 id="ex-4-tableaux-dobjets-moyenne-de-paiements-money">Ex 4:
+    Tableaux d’objets : moyenne de paiements <code>Money[]</code></h2>
+    <h3 id="énoncé-3">Énoncé</h3>
+    <p>Imaginons que ce convertisseur va être utilisé pour calculer la
+    moyenne d’un ensemble de paiements.</p>
+    <p>Ajouter à <code>CurrencyConverter</code> la méthode:</p>
+    <div class="sourceCode" id="cb5"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">double</span> <span class="fu">avgInCad</span><span class="op">(</span>Money<span class="op">[]</span> payments<span class="op">)</span></span></code></pre></div>
+    <p>Règles :</p>
+    <ul>
+    <li><p>si le tableau <code>null</code> ou vide, retourner
+    <code>Double.NaN</code></p></li>
+    <li><p>chaque élément peut être <code>null</code> (piège volontaire)
+    :</p>
+    <ul>
+    <li>si <code>payments[i] == null</code>, ignorer ou retourner
+    <code>Double.NaN</code> (choisir une politique et l’assumer)</li>
+    </ul></li>
+    <li><p>convertir chaque paiement en CAD via
+    <code>toCad</code></p></li>
+    </ul>
+    <p><strong>Test</strong></p>
+    <div class="sourceCode" id="cb6"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>Money<span class="op">[]</span> batch <span class="op">=</span> <span class="kw">new</span> Money<span class="op">[]</span> <span class="op">{</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">new</span> <span class="fu">Money</span><span class="op">(</span><span class="dv">10</span><span class="op">,</span> <span class="st">&quot;USD&quot;</span><span class="op">),</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">new</span> <span class="fu">Money</span><span class="op">(</span><span class="dv">20</span><span class="op">,</span> <span class="st">&quot; usd &quot;</span><span class="op">),</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">new</span> <span class="fu">Money</span><span class="op">(</span><span class="dv">30</span><span class="op">,</span> <span class="st">&quot;USD&quot;</span><span class="op">)</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="op">};</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span>cc<span class="op">.</span><span class="fu">avgInCad</span><span class="op">(</span>batch<span class="op">));</span></span></code></pre></div>
+    <h3 id="indices-et-leçons-appris-3">Indices et leçons appris</h3>
+    <ul>
+    <li>Tableau d’objets = tableau de <strong>références</strong>
+    (possibles <code>null</code>).</li>
+    <li>Qu’est-ce qui se passe dans le modèle mémoire (stack et
+    heap)?</li>
+    <li>Les signatures deviennent plus propres : on passe un objet
+    cohérent.</li>
+    </ul>
+    <hr />
+    <h2 id="ex-5-static-ce-qui-appartient-à-la-classe-money">Ex 5:
+    <code>static</code> : ce qui appartient à la classe
+    <code>Money</code></h2>
+    <h3 id="énoncé-4">Énoncé</h3>
+    <p>On veut un affichage cohérent partout : symbole, nombre de
+    décimales, normalisation. Ce n’est pas une propriété d’une instance
+    : c’est commun à toutes.</p>
+    <p>Dans la classe <code>Money</code>, ajouter :</p>
+    <ol type="1">
+    <li>Un attribut de classe :</li>
+    </ol>
+    <div class="sourceCode" id="cb7"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">static</span> <span class="dt">final</span> <span class="dt">int</span> DEFAULT_DECIMALS <span class="op">=</span> <span class="dv">2</span><span class="op">;</span></span></code></pre></div>
+    <ol start="2" type="1">
+    <li>Une méthode <strong>statique</strong> utilitaire :</li>
+    </ol>
+    <div class="sourceCode" id="cb8"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">static</span> <span class="bu">String</span> <span class="fu">symbolFor</span><span class="op">(</span><span class="bu">String</span> currency<span class="op">)</span></span></code></pre></div>
+    <ul>
+    <li>currency normalisée en majuscules, trim</li>
+    <li><code>&quot;CAD&quot;</code> et <code>&quot;USD&quot;</code> devraient affichés
+    comme <code>&quot;$&quot;</code></li>
+    <li><code>&quot;EUR&quot;</code>, comme <code>&quot;E&quot;</code> (ou <code>&quot;€&quot;</code>
+    si vous le préférez.)</li>
+    <li>autre devise (inconnu), comme <code>&quot;?&quot;</code> (ou un emoji
+    comme 💰! Java est Unicode!)</li>
+    </ul>
+    <ol start="3" type="1">
+    <li>Modifier <code>toString()</code> pour utiliser
+    <code>symbolFor</code> et afficher 2 décimales :</li>
+    </ol>
+    <ul>
+    <li>ex: <code>&quot;$13.50 CAD&quot;</code> ou <code>&quot;E12.00 EUR&quot;</code>
+    (choisissez un format simple et restez constant)</li>
+    </ul>
+    <p><strong>Tests</strong></p>
+    <div class="sourceCode" id="cb9"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>Money x <span class="op">=</span> <span class="kw">new</span> <span class="fu">Money</span><span class="op">(</span><span class="fl">12.5</span><span class="op">,</span> <span class="st">&quot; eur &quot;</span><span class="op">);</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span>x<span class="op">);</span>  <span class="co">// doit afficher avec E (ou €)</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span>Money<span class="op">.</span><span class="fu">symbolFor</span><span class="op">(</span><span class="st">&quot;usd&quot;</span><span class="op">));</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span>Money<span class="op">.</span><span class="fu">DEFAULT_DECIMALS</span><span class="op">);</span></span></code></pre></div>
+    <h3 id="indices-et-leçons-appris-4">Indices et leçons appris</h3>
+    <ul>
+    <li><strong>Instance</strong> : ce qui varie d’un objet à l’autre
+    (<code>amount</code>, <code>currency</code>).</li>
+    <li><strong>Static</strong> : ce qui est partagé par <em>toutes</em>
+    les instances (symboles, constantes, utilitaires).</li>
+    <li>Formule à marteler : <strong>instance methods agissent
+    <em>comme</em> un object; static methods act <em>sur</em> des
+    objets.</strong></li>
+    <li>Bonus : <code>Money.symbolFor(...)</code> montre l’appel via la
+    classe, pas via une instance.</li>
+    </ul>
+    <hr />
+    <h3 id="mini-méthode-main-pour-démontrer-le-résultat">Mini-méthode
+    main pour démontrer le résultat</h3>
+    <div class="sourceCode" id="cb10"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">class</span> Demo2 <span class="op">{</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="dt">static</span> <span class="dt">void</span> <span class="fu">main</span><span class="op">(</span><span class="bu">String</span><span class="op">[]</span> args<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>        CurrencyConverter cc <span class="op">=</span> <span class="kw">new</span> <span class="fu">CurrencyConverter</span><span class="op">(</span><span class="st">&quot;CAD&quot;</span><span class="op">,</span> <span class="fl">1.35</span><span class="op">,</span> <span class="fl">1.47</span><span class="op">);</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>        Money a <span class="op">=</span> <span class="kw">new</span> <span class="fu">Money</span><span class="op">(</span><span class="dv">10</span><span class="op">,</span> <span class="st">&quot; usd &quot;</span><span class="op">);</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>        Money b <span class="op">=</span> <span class="kw">new</span> <span class="fu">Money</span><span class="op">(</span><span class="dv">15</span><span class="op">,</span> <span class="st">&quot;EUR&quot;</span><span class="op">);</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>        Money c <span class="op">=</span> <span class="kw">new</span> <span class="fu">Money</span><span class="op">(</span><span class="fl">7.5</span><span class="op">,</span> <span class="st">&quot;cad&quot;</span><span class="op">);</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>        <span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span><span class="st">&quot;a -&gt; &quot;</span> <span class="op">+</span> cc<span class="op">.</span><span class="fu">toCad</span><span class="op">(</span>a<span class="op">));</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>        <span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span><span class="st">&quot;b -&gt; &quot;</span> <span class="op">+</span> cc<span class="op">.</span><span class="fu">toCad</span><span class="op">(</span>b<span class="op">));</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>        <span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span><span class="st">&quot;c -&gt; &quot;</span> <span class="op">+</span> cc<span class="op">.</span><span class="fu">toCad</span><span class="op">(</span>c<span class="op">));</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>        Money<span class="op">[]</span> batch <span class="op">=</span> <span class="kw">new</span> Money<span class="op">[]</span> <span class="op">{</span> a<span class="op">,</span> b<span class="op">,</span> c <span class="op">};</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>        <span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span><span class="st">&quot;avg (CAD) = &quot;</span> <span class="op">+</span> cc<span class="op">.</span><span class="fu">avgInCad</span><span class="op">(</span>batch<span class="op">));</span></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>        <span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span><span class="st">&quot;symbol usd = &quot;</span> <span class="op">+</span> Money<span class="op">.</span><span class="fu">symbolFor</span><span class="op">(</span><span class="st">&quot;usd&quot;</span><span class="op">));</span></span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>        <span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span><span class="st">&quot;decimals = &quot;</span> <span class="op">+</span> Money<span class="op">.</span><span class="fu">DEFAULT_DECIMALS</span><span class="op">);</span></span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+  </main>
+</body>
+</html>
